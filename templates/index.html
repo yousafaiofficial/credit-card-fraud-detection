@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="main-container">
+
+        <header class="site-header">
+            <div class="logo-mark">⬡</div>
+            <div>
+                <h1 class="site-title">FraudShield</h1>
+                <p class="site-sub">AI-Powered Transaction Analysis</p>
+            </div>
+        </header>
+
+        <div class="card">
+
+            <!-- STATUS BAR -->
+            <div class="status-bar">
+                <span class="status-dot"></span>
+                <span class="status-text">Model Active · Ready</span>
+            </div>
+
+            <!-- FORM -->
+            <form id="predictionForm" novalidate>
+
+                <div class="input-row">
+
+                    <div class="field-group">
+                        <label class="field-label" for="amount">Transaction Amount</label>
+                        <div class="input-shell">
+                            <span class="input-prefix">$</span>
+                            <input
+                                type="number"
+                                id="amount"
+                                class="field-input"
+                                placeholder="0.00"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+                        <span class="field-error" id="amountError"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="hour">Transaction Hour</label>
+                        <div class="input-shell">
+                            <span class="input-prefix">⏱</span>
+                            <select id="hour" class="field-input field-select">
+                                <option value="0">00:00 — Midnight</option>
+                                <option value="1">01:00</option>
+                                <option value="2">02:00</option>
+                                <option value="3">03:00</option>
+                                <option value="4">04:00</option>
+                                <option value="5">05:00</option>
+                                <option value="6">06:00</option>
+                                <option value="7">07:00</option>
+                                <option value="8">08:00 — Morning</option>
+                                <option value="9">09:00</option>
+                                <option value="10">10:00</option>
+                                <option value="11">11:00</option>
+                                <option value="12">12:00 — Noon</option>
+                                <option value="13">13:00</option>
+                                <option value="14">14:00</option>
+                                <option value="15">15:00</option>
+                                <option value="16">16:00</option>
+                                <option value="17">17:00</option>
+                                <option value="18">18:00 — Evening</option>
+                                <option value="19">19:00</option>
+                                <option value="20">20:00</option>
+                                <option value="21">21:00</option>
+                                <option value="22">22:00</option>
+                                <option value="23">23:00 — Night</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="btnPredict" class="btn-predict">
+                    <span class="btn-text">Analyze Transaction</span>
+                    <span class="btn-spinner" id="spinner"></span>
+                </button>
+
+            </form>
+
+            <!-- ERROR BANNER -->
+            <div id="errorBanner" class="error-banner" role="alert" style="display:none;"></div>
+
+            <!-- RESULTS -->
+            <div id="resultsContainer" class="results-container" style="display:none;">
+
+                <div class="result-divider">
+                    <span>Analysis Result</span>
+                </div>
+
+                <div id="resultCard" class="result-card">
+
+                    <div class="result-header">
+                        <span id="resultIcon" class="result-icon"></span>
+                        <h2 id="resultTitle" class="result-title"></h2>
+                    </div>
+
+                    <div class="prob-row">
+                        <div class="prob-block">
+                            <span class="prob-label">Fraud Probability</span>
+                            <span id="probabilityValue" class="prob-value"></span>
+                        </div>
+                        <div class="risk-badge-wrap">
+                            <span class="prob-label">Risk Level</span>
+                            <span id="riskBadge" class="risk-badge"></span>
+                        </div>
+                    </div>
+
+                    <div class="prob-bar-track">
+                        <div id="probBar" class="prob-bar-fill"></div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Amount Checked</span>
+                            <span id="detailAmount" class="detail-val"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Hour</span>
+                            <span id="detailHour" class="detail-val"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Nearest Match Amount</span>
+                            <span id="detailMatchAmount" class="detail-val"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Match Hour</span>
+                            <span id="detailMatchHour" class="detail-val"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="site-footer">
+            FraudShield · Powered by ML · For demonstration purposes
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
